@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fundo: #0c0d10;
+  --color-superficie: #16171c;
+  --color-borda: #292b30;
+  --color-texto: #f4f4f5;
+  --color-muted: #b6b8c2;
+  --color-destaque: #f2f0ea;
+  --font-sans: "Poppins", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-fundo text-texto font-sans antialiased;
+}
+
+
+/* cursor personalizado: esconde o cursor padrão só quando o componente CustomCursor estiver ativo */
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
