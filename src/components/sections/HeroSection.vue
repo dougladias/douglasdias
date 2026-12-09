@@ -73,7 +73,7 @@ watch(loaded, (ready) => {
       <a
         href="/cv-douglas-dias.pdf"
         download
-        class="inline-flex h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-destaque px-2 text-sm font-semibold text-destaque transition hover:bg-destaque hover:text-fundo sm:h-13 sm:flex-none sm:gap-3 sm:px-8 sm:text-base"
+        class="inline-flex h-11 min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-destaque px-2 text-sm font-semibold text-destaque transition hover:bg-destaque hover:text-fundo sm:h-13 sm:flex-none sm:gap-3 sm:px-8 sm:text-base"
       >
         <span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
         {{ t('hero.downloadCv') }}
@@ -85,7 +85,7 @@ watch(loaded, (ready) => {
         href="https://github.com/dougladias"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-sm border border-borda px-2 text-sm font-semibold text-texto transition hover:border-muted sm:h-13 sm:flex-none sm:gap-3 sm:px-6 sm:text-base"
+        class="inline-flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-sm border border-borda px-2 text-sm font-semibold text-texto transition hover:border-muted sm:h-13 sm:flex-none sm:gap-3 sm:px-6 sm:text-base"
       >
         <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current sm:h-5 sm:w-5" aria-hidden="true">
           <path :d="siGithub.path" />
@@ -99,7 +99,7 @@ watch(loaded, (ready) => {
         href="https://www.linkedin.com/in/douglas--dias"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-sm border border-borda px-2 text-sm font-semibold text-texto transition hover:border-muted sm:h-13 sm:flex-none sm:gap-3 sm:px-6 sm:text-base"
+        class="inline-flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-sm border border-borda px-2 text-sm font-semibold text-texto transition hover:border-muted sm:h-13 sm:flex-none sm:gap-3 sm:px-6 sm:text-base"
       >
         <svg viewBox="0 0 24 24" class="h-4 w-4 sm:h-5 sm:w-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
