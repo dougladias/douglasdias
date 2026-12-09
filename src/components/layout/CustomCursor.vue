@@ -65,6 +65,6 @@ onUnmounted(() => cleanup?.())
 <template>
   <div
     ref="ring"
-    class="pointer-events-none fixed left-0 top-0 z-90 -ml-4.5 -mt-4.5 h-9 w-9 rounded-full border border-dashed border-destaque/80"
+    class="pointer-events-none fixed left-0 top-0 z-90 -ml-4.5 -mt-4.5 h-9 w-9 rounded-full border border-dashed border-destaque/80 opacity-0"
   />
 </template>
