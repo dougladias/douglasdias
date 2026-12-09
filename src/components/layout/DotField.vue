@@ -15,17 +15,22 @@ let width = 0
 let height = 0
 let raf = 0
 
+// versão leve só para celular: pontos mais espaçados, resolução menor e 30 quadros por segundo
+let light = false
+let spacing = SPACING
+let lastFrame = 0
+
 function draw(time: number) {
   if (!ctx) return
   ctx.clearRect(0, 0, width, height)
 
-  const cols = Math.ceil(width / SPACING) + 1
-  const rows = Math.ceil(height / SPACING) + 1
+  const cols = Math.ceil(width / spacing) + 1
+  const rows = Math.ceil(height / spacing) + 1
 
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
-      let x = c * SPACING
-      let y = r * SPACING
+      let x = c * spacing
+      let y = r * spacing
 
       const dx = x - pointer.x
       const dy = y - pointer.y
@@ -56,7 +61,9 @@ function draw(time: number) {
 function resize() {
   const el = canvas.value
   if (!el) return
-  const dpr = window.devicePixelRatio || 1
+  light = window.matchMedia('(max-width: 767px)').matches
+  spacing = light ? 40 : SPACING
+  const dpr = light ? Math.min(window.devicePixelRatio || 1, 1.25) : window.devicePixelRatio || 1
   width = window.innerWidth
   height = window.innerHeight
   el.width = width * dpr
@@ -81,6 +88,8 @@ function onPointerLeave() {
 
 function loop(time: number) {
   raf = requestAnimationFrame(loop)
+  if (light && time - lastFrame < 1000 / 30) return
+  lastFrame = time
   draw(time)
 }
 

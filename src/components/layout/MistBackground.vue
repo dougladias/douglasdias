@@ -6,6 +6,8 @@ import { gsap } from 'gsap'
 // e soltam uma "baforada" onde você toca ou clica.
 const root = ref<HTMLElement | null>(null)
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+// celular: versão leve, sem desfoque nem animação do ruído (pesam muito em aparelhos fracos)
+const isLight = window.matchMedia('(max-width: 767px)').matches
 
 // profundidade de cada camada: quanto maior, mais ela se move com o ponteiro
 const DEPTHS = [0.6, 1, 0.4, 0.8, 0.5]
@@ -13,6 +15,10 @@ const DEPTHS = [0.6, 1, 0.4, 0.8, 0.5]
 let cleanup: (() => void) | undefined
 
 onMounted(() => {
+  if (isLight && root.value) {
+    root.value.classList.add('is-light')
+    root.value.querySelectorAll('animate').forEach((a) => a.remove())
+  }
   if (reduceMotion || !root.value) return
 
   const blobs = Array.from(root.value.querySelectorAll<HTMLElement>('.blob, .smoke-layer'))
@@ -50,7 +56,7 @@ onMounted(() => {
       'min-height:260px',
       'border-radius:9999px',
       'pointer-events:none',
-      'filter:blur(50px)',
+      ...(isLight ? [] : ['filter:blur(50px)']),
       'background:radial-gradient(circle, rgba(242,240,234,0.35), transparent 70%)',
       'transform:translate(-50%,-50%) scale(0.2)',
       'opacity:0.7',
@@ -148,8 +154,9 @@ onUnmounted(() => cleanup?.())
 /* textura de fumaça por cima das névoas, suave e em movimento */
 .smoke-layer {
   position: absolute;
-  inset: -5%;
-  width: 110%;
+  left: -20%;
+  top: -5%;
+  width: 140%;
   height: 110%;
   opacity: 0.45;
   filter: blur(3px);
@@ -187,6 +194,17 @@ onUnmounted(() => cleanup?.())
 @keyframes drift-d {
   from { transform: translate3d(0, 0, 0) scale(1.05); }
   to { transform: translate3d(-14vw, 0, 0) scale(0.95); }
+}
+
+/* a camada da névoa contém o que está dentro dela: nada vaza e aumenta a largura da página (principalmente no celular) */
+.mist {
+  contain: paint;
+}
+
+/* celular: sem desfoque e sem animação do ruído */
+.is-light .blob,
+.is-light .smoke-layer {
+  filter: none;
 }
 
 @keyframes fog-flow {
