@@ -7,12 +7,10 @@ const { t } = useI18n()
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
-// Ícone da tecnologia, quando a biblioteca tiver
 function iconFor(tag: string) {
   return skills.find((s) => s.name === tag)?.icon
 }
 
-// Ícones pretos (ex.: Next.js) somem no fundo escuro, então usamos um tom claro
 function brandColor(hex: string) {
   return hex === '000000' ? '#f4f4f5' : `#${hex}`
 }

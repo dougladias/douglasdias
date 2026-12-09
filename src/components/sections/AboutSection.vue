@@ -11,6 +11,6 @@ const { t } = useI18n()
       <h2 class="text-3xl font-semibold text-destaque sm:text-4xl md:text-5xl xl:text-6xl">{{ t('about.title') }}</h2>
       <p class="mt-5 max-w-2xl text-justify text-base leading-relaxed text-muted sm:mt-6 sm:text-lg md:text-xl xl:text-2xl">{{ t('about.text') }}</p>
     </div>
-    <AboutVisual class="order-first lg:order-none" />
+    <AboutVisual class="order-first lg:order-0" />
   </section>
 </template>

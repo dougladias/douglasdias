@@ -4,7 +4,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-/** Anima com fade + subida todo elemento com a classe `reveal` dentro do alvo. */
 export function useScrollReveal(target: Ref<HTMLElement | null>) {
   let ctx: gsap.Context | undefined
 

@@ -5,9 +5,8 @@ import { siNestjs, siNextdotjs, siNodedotjs, siDocker, siReact, siTypescript, ty
 const { t } = useI18n()
 
 const orbitIcons: SimpleIcon[] = [siReact, siTypescript, siNodedotjs, siNestjs, siDocker, siNextdotjs]
-const RADIUS = 46 // em % do tamanho do container
+const RADIUS = 46
 
-// Ícone preto some no fundo escuro, então usamos um tom claro
 function brandColor(hex: string) {
   return hex === '000000' ? '#f4f4f5' : `#${hex}`
 }

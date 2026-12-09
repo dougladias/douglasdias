@@ -13,8 +13,6 @@ const active = ref(0)
 const total = experience.length
 const current = computed(() => experience[active.value] ?? experience[0]!)
 
-// No desktop a seção fica fixa e troca o conteúdo com a rolagem.
-// No celular, a fixação captura o toque e esconde o conteúdo, então mostramos a lista normal.
 const mql = window.matchMedia('(min-width: 1024px)')
 const isDesktop = ref(mql.matches)
 
@@ -27,7 +25,6 @@ function buildPinned() {
   ctx = undefined
   if (!isDesktop.value || !section.value) return
   ctx = gsap.context(() => {
-    // a troca começa assim que a seção entra pela parte de baixo da tela
     ScrollTrigger.create({
       trigger: section.value,
       start: 'top bottom',
@@ -67,7 +64,6 @@ onUnmounted(() => {
   >
     <div class="sticky top-0 flex h-screen items-center overflow-hidden px-[7vw]">
       <div class="grid w-full items-center gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-        <!-- lado esquerdo: número grande, empresa e progresso -->
         <div>
           <p class="text-xs uppercase tracking-widest text-muted">{{ t('experience.title') }}</p>
 

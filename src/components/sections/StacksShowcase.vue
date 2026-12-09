@@ -12,8 +12,6 @@ const section = ref<HTMLElement | null>(null)
 const track = ref<HTMLElement | null>(null)
 const bar = ref<HTMLElement | null>(null)
 
-// No desktop a seção fica fixa e a rolagem vertical vira horizontal.
-// No celular, a fixação atrapalha o toque, então o usuário desliza os painéis com o dedo.
 const mql = window.matchMedia('(min-width: 1024px)')
 const isDesktop = ref(mql.matches)
 
@@ -23,7 +21,6 @@ const groups = computed(() =>
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
-// Ícones pretos (ex.: Next.js) somem no fundo escuro, então usamos um tom claro
 function brandColor(hex: string) {
   return hex === '000000' ? '#f4f4f5' : `#${hex}`
 }
@@ -92,14 +89,13 @@ onUnmounted(() => {
     class="relative py-16 lg:py-0"
     :style="isDesktop ? { height: `${groups.length * 100}vh` } : undefined"
   >
-    <div class="lg:sticky lg:top-0 lg:h-[100dvh] lg:overflow-hidden">
+    <div class="lg:sticky lg:top-0 lg:h-dvh lg:overflow-hidden">
       <h2
         class="relative mb-8 px-[7vw] text-sm font-semibold uppercase tracking-widest text-muted lg:absolute lg:left-[7vw] lg:top-[14vh] lg:z-10 lg:mb-0 lg:px-0"
       >
         {{ t('skills.title') }}
       </h2>
 
-      <!-- celular: painéis lado a lado com deslize; desktop: track movido pelo GSAP -->
       <div
         ref="track"
         class="flex w-full snap-x snap-mandatory overflow-x-auto lg:h-full lg:w-max lg:snap-none lg:overflow-visible will-change-transform"
