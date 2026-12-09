@@ -92,13 +92,24 @@ function brandColor(hex: string) {
             </li>
           </ul>
 
-          <div v-if="project.code || project.live" class="mt-8 flex flex-wrap items-center gap-6">
+          <div v-if="project.code || project.live || project.download" class="mt-8 flex flex-wrap items-center gap-6">
+            <a
+              v-if="project.download"
+              :href="project.download"
+              target="_blank"
+              rel="noopener noreferrer"
+              download
+              class="group inline-flex items-center gap-2 rounded-full border border-destaque/40 bg-superficie/60 px-6 py-3 text-sm font-semibold text-texto backdrop-blur-md transition duration-300 hover:border-destaque hover:bg-destaque hover:text-fundo"
+            >
+              {{ t('projects.viewDownload') }}
+            </a>
+            <p v-if="project.download" class="basis-full text-xs text-muted">{{ t('projects.downloadNote') }}</p>
             <a
               v-if="project.code"
               :href="project.code"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-full bg-destaque px-6 py-3 text-sm font-semibold text-fundo transition hover:opacity-80"
+              class="group inline-flex items-center gap-2 rounded-full border border-destaque/40 bg-superficie/60 px-6 py-3 text-sm font-semibold text-texto backdrop-blur-md transition duration-300 hover:border-destaque hover:bg-destaque hover:text-fundo"
             >
               {{ t('projects.viewCode') }} <span aria-hidden="true">↗</span>
             </a>
@@ -107,7 +118,7 @@ function brandColor(hex: string) {
               :href="project.live"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 text-sm font-semibold text-texto underline underline-offset-4 transition hover:text-muted"
+              class="group inline-flex items-center gap-2 rounded-full border border-destaque/40 bg-superficie/60 px-6 py-3 text-sm font-semibold text-texto backdrop-blur-md transition duration-300 hover:border-destaque hover:bg-destaque hover:text-fundo"
             >
               {{ t('projects.viewLive') }} <span aria-hidden="true">↗</span>
             </a>
