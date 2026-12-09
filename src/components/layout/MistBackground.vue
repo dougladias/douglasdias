@@ -2,14 +2,10 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 import { gsap } from 'gsap'
 
-// Fumaça: névoas que derivam sozinhas, reagem ao mouse ou ao dedo (parallax)
-// e soltam uma "baforada" onde você toca ou clica.
 const root = ref<HTMLElement | null>(null)
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-// celular: versão leve, sem desfoque nem animação do ruído (pesam muito em aparelhos fracos)
 const isLight = window.matchMedia('(max-width: 767px)').matches
 
-// profundidade de cada camada: quanto maior, mais ela se move com o ponteiro
 const DEPTHS = [0.6, 1, 0.4, 0.8, 0.5]
 
 let cleanup: (() => void) | undefined
@@ -32,7 +28,6 @@ onMounted(() => {
   })
 
   const onMove = (e: PointerEvent) => {
-    // a névoa se abre no ponto do ponteiro (funciona com mouse e com o dedo)
     root.value?.style.setProperty('--mx', `${e.clientX}px`)
     root.value?.style.setProperty('--my', `${e.clientY}px`)
 
@@ -160,10 +155,7 @@ onUnmounted(() => cleanup?.())
   height: 110%;
   opacity: 0.45;
   filter: blur(3px);
-  /* a névoa se abre em volta do ponteiro (--mx / --my) e se fecha de novo ao se afastar */
-  -webkit-mask-image: radial-gradient(circle 260px at var(--mx, 50%) var(--my, 50%), transparent 0%, #000 100%);
   animation: fog-flow 80s linear infinite;
-  mask-image: radial-gradient(circle 260px at var(--mx, 50%) var(--my, 50%), transparent 0%, #000 100%);
 }
 
 /* cinza escuro denso, dá volume à fumaça */
@@ -196,12 +188,12 @@ onUnmounted(() => cleanup?.())
   to { transform: translate3d(-14vw, 0, 0) scale(0.95); }
 }
 
-/* a camada da névoa contém o que está dentro dela: nada vaza e aumenta a largura da página (principalmente no celular) */
 .mist {
   contain: paint;
+  -webkit-mask-image: radial-gradient(circle 260px at var(--mx, -999px) var(--my, -999px), transparent 0%, #000 100%);
+  mask-image: radial-gradient(circle 260px at var(--mx, -999px) var(--my, -999px), transparent 0%, #000 100%);
 }
 
-/* celular: sem desfoque e sem animação do ruído */
 .is-light .blob,
 .is-light .smoke-layer {
   filter: none;
