@@ -34,16 +34,16 @@ function brandColor(hex: string) {
       <article
         v-for="(project, i) in projects"
         :key="project.slug"
-        class="reveal grid items-center gap-12 lg:grid-cols-2 lg:gap-20"
+        class="reveal grid min-w-0 grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20"
       >
         <!-- janela do projeto -->
-        <div :class="i % 2 ? 'lg:order-2' : ''">
+        <div class="min-w-0" :class="i % 2 ? 'lg:order-2' : ''">
           <div class="overflow-hidden rounded-2xl border border-borda bg-superficie shadow-2xl">
             <div class="flex items-center gap-2 border-b border-borda px-4 py-3">
               <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
               <span class="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
               <span class="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-              <span class="mx-auto truncate rounded-md bg-fundo px-4 py-1 font-mono text-xs text-muted">
+              <span class="min-w-0 flex-1 truncate rounded-md bg-fundo px-4 py-1 text-center font-mono text-xs text-muted">
                 {{ project.live ?? project.slug }}
               </span>
             </div>
@@ -61,7 +61,7 @@ function brandColor(hex: string) {
         </div>
 
         <!-- texto do projeto -->
-        <div :class="i % 2 ? 'lg:order-1' : ''">
+        <div class="min-w-0" :class="i % 2 ? 'lg:order-1' : ''">
           <p class="font-mono text-xs text-muted">
             <span class="text-destaque">{{ pad(i + 1) }}</span>
             · {{ t(`projects.items.${project.key}.meta`) }}

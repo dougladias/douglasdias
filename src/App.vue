@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { watch } from 'vue'
+import { onMounted, watch } from 'vue'
 import { RouterView } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { locales, saveLocale } from '@/i18n'
@@ -11,6 +11,12 @@ import AppHeader from '@/components/layout/AppHeader.vue'
 import AppFooter from '@/components/layout/AppFooter.vue'
 
 const { locale } = useI18n()
+
+// ao recarregar, o navegador tentava voltar à posição de rolagem anterior (no meio da página)
+onMounted(() => {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+  if (!location.hash) window.scrollTo({ top: 0, behavior: 'instant' })
+})
 
 watch(
   locale,

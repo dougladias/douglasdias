@@ -1,3 +1,6 @@
+// desativa a restauração automática da rolagem antes da página carregar (no celular ela deixava o site no meio)
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+
 import './assets/main.css'
 
 import { createApp } from 'vue'
