@@ -12,8 +12,6 @@ const { t } = useI18n()
 const { loaded } = storeToRefs(useAppStore())
 const section = ref<HTMLElement | null>(null)
 
-// ícones que giram em volta da foto
-// ícones da órbita
 const orbitIcons: { title: string; hex: string; path?: string }[] = [
   siReact,
   siTypescript,
@@ -23,12 +21,10 @@ const orbitIcons: { title: string; hex: string; path?: string }[] = [
   siNextdotjs,
 ]
 
-// Ícone preto some no fundo escuro, então usamos um tom claro
 function brandColor(hex: string) {
   return hex === '000000' ? '#f4f4f5' : `#${hex}`
 }
 
-// Os itens começam escondidos (senão aparecem antes da animação) e entram só depois do loader
 function reveal() {
   if (!section.value) return
   gsap.to(section.value.querySelectorAll('.hero-item'), {
@@ -110,15 +106,13 @@ watch(loaded, (ready) => {
       </a>
     </div>
 
-    <!-- foto com borda circular e anel tracejado -->
     <div
-      class="hero-item order-first relative mx-auto mb-10 h-56 w-56 self-center sm:h-64 sm:w-64 md:absolute md:right-[16vw] md:top-[22vh] md:mx-0 md:mb-0 md:block lg:top-[20vh] lg:h-[26rem] lg:w-[26rem] xl:right-[18vw] xl:h-[30rem] xl:w-[30rem] md:order-none"
+      class="hero-item order-first relative mx-auto mb-10 h-56 w-56 self-center sm:h-64 sm:w-64 md:absolute md:right-[16vw] md:top-[22vh] md:mx-0 md:mb-0 md:block lg:top-[20vh] lg:h-104 lg:w-104 xl:right-[18vw] xl:h-120 xl:w-120 md:order-0"
     >
-      <!-- anel tracejado da órbita -->
       <span class="absolute inset-0 rounded-full border border-dashed border-borda" aria-hidden="true" />
 
-      <!-- ícones girando na órbita, cada um com um contra-giro para ficar em pé -->
-      <div class="hero-orbit absolute inset-0" aria-hidden="true">
+      <div class="absolute -inset-10 contain-[paint]" aria-hidden="true">
+      <div class="hero-orbit absolute inset-10">
         <div
           v-for="(icon, i) in orbitIcons"
           :key="icon.title"
@@ -134,6 +128,7 @@ watch(loaded, (ready) => {
             </div>
           </div>
         </div>
+      </div>
       </div>
 
       <!-- foto com borda circular -->

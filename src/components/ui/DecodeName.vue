@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref, watch } from 'vue'
 
-// Efeito de "decodificação": os caracteres trocam por símbolos até revelar o texto final.
-// Funciona com toque (sem mouse) e roda de novo ao tocar no nome.
 const props = defineProps<{ text: string; start?: boolean }>()
 
 const CHARSET = '01<>/{}[]#%&*+=?$@'
@@ -25,7 +23,6 @@ function decode() {
     return
   }
 
-  // cada letra resolve em um frame diferente, da esquerda para a direita
   const resolveAt = target.map((c, i) => (c === ' ' ? 0 : 5 + i * 3 + Math.floor(Math.random() * 4)))
   const last = Math.max(...resolveAt)
   let frame = 0
@@ -56,6 +53,9 @@ onBeforeUnmount(() => window.clearInterval(timer))
 
 <template>
   <h1 class="cursor-pointer select-none" :aria-label="text" @click="decode">
-    <span v-for="(c, i) in chars" :key="i" aria-hidden="true" class="inline-block">{{ c === ' ' ? ' ' : c }}</span>
+    <span v-for="(c, i) in chars" :key="i" aria-hidden="true" class="relative inline-block">
+      <span class="invisible">{{ text[i] === ' ' ? ' ' : text[i] }}</span>
+      <span class="absolute inset-0 overflow-hidden text-center">{{ c === ' ' ? ' ' : c }}</span>
+    </span>
   </h1>
 </template>
